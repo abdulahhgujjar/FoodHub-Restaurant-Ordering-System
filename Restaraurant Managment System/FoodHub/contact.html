@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – FoodHub Restaurant Ordering System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact Us</span></div>
+      <h1>Get In Touch With FoodHub</h1>
+      <p>Have feedback, catering enquiries, or table reservation questions? Reach out below.</p>
+    </div>
+  </section>
+
+  <main id="mainContent" class="section section-cream">
+    <div class="container two-col-layout">
+      <!-- Contact Form -->
+      <div class="panel-card">
+        <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;">Send Us a Message</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px;">
+          Prototype notice: Messages submitted here are saved locally in your browser (LocalStorage) for demonstration; no real email is dispatched.
+        </p>
+
+        <form id="contactForm" class="form-grid" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="ctName">Full Name *</label>
+            <input type="text" id="ctName" class="form-control" placeholder="e.g. Ali Hassan" required>
+            <span class="form-error" id="errCtName"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ctPhone">Phone Number *</label>
+            <input type="tel" id="ctPhone" class="form-control" placeholder="e.g. 0300-1234567" required>
+            <span class="form-error" id="errCtPhone"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="ctEmail">Email Address *</label>
+            <input type="email" id="ctEmail" class="form-control" placeholder="you@example.com" required>
+            <span class="form-error" id="errCtEmail"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="ctSubject">Subject *</label>
+            <input type="text" id="ctSubject" class="form-control" placeholder="Catering, feedback, order support..." required>
+            <span class="form-error" id="errCtSubject"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="ctMessage">Message *</label>
+            <textarea id="ctMessage" class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
+            <span class="form-error" id="errCtMessage"></span>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paper-plane"></i> Save Message</button>
+          </div>
+        </form>
+
+        <div id="contactSuccessBanner" class="demo-notice" style="display:none;margin-top:16px;background:var(--success-soft);border-color:var(--success);">
+          <i class="fa-solid fa-circle-check" style="color:var(--success);font-size:1.1rem;"></i>
+          <div>
+            <strong>Message Saved Locally!</strong>
+            <div style="font-size:0.84rem;">Your enquiry has been recorded in LocalStorage for demonstration review.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurant Info & Location -->
+      <aside style="display:flex;flex-direction:column;gap:20px;">
+        <div class="panel-card">
+          <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:14px;">Restaurant Details</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.92rem;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="fa-solid fa-location-dot" style="color:var(--primary);margin-top:4px;"></i>
+              <div><strong>Address</strong><br><span id="ctAddress" style="color:var(--text-muted);"></span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="fa-solid fa-phone" style="color:var(--primary);margin-top:4px;"></i>
+              <div><strong>Contact Number</strong><br><span id="ctPhoneDisplay" style="color:var(--text-muted);"></span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="fa-solid fa-envelope" style="color:var(--primary);margin-top:4px;"></i>
+              <div><strong>Email</strong><br><span id="ctEmailDisplay" style="color:var(--text-muted);"></span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="fa-regular fa-clock" style="color:var(--primary);margin-top:4px;"></i>
+              <div>
+                <strong>Opening &amp; Closing Hours</strong>
+                <div id="ctHoursDisplay" style="color:var(--text-muted);font-size:0.86rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <a id="whatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="background:#25D366;box-shadow:none;">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp Us (Demo)
+            </a>
+          </div>
+          <div class="social-links" style="margin-top:18px;">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-link" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Our Location</h3>
+          <div style="border-radius:var(--radius-md);padding:24px;background:linear-gradient(135deg,#1A1A1A 0%,#2D201A 100%);color:#FFFFFF;text-align:center;">
+            <i class="fa-solid fa-map-location-dot" style="font-size:2.4rem;color:var(--primary);margin-bottom:10px;"></i>
+            <h4 style="margin-bottom:4px;">FoodHub Flagship Kitchen</h4>
+            <p id="ctMapAddress" style="font-size:0.84rem;color:var(--text-muted-on-dark);margin-bottom:14px;"></p>
+            <a href="https://maps.google.com/?q=PECHS+Block+6+Karachi" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+              <i class="fa-solid fa-diamond-turn-right"></i> Open Directions
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const s = FoodHubData.getSettings();
+      document.getElementById('ctAddress').textContent = s.address;
+      document.getElementById('ctMapAddress').textContent = s.address;
+      document.getElementById('ctPhoneDisplay').textContent = s.phone;
+      document.getElementById('ctEmailDisplay').textContent = s.email;
+      document.getElementById('ctHoursDisplay').innerHTML = `
+        Mon–Thu: ${FoodHubUI.escapeHTML(s.openingHours.weekdays)}<br>
+        Fri: ${FoodHubUI.escapeHTML(s.openingHours.friday)}<br>
+        Sat–Sun: ${FoodHubUI.escapeHTML(s.openingHours.weekend)}
+      `;
+
+      const waNum = (s.whatsappNumber || '923001234567').replace(/[^0-9]/g, '');
+      document.getElementById('whatsappBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello FoodHub! I would like to enquire about an order.')}`;
+
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ['errCtName', 'errCtPhone', 'errCtEmail', 'errCtSubject', 'errCtMessage'].forEach((id) => {
+          document.getElementById(id).textContent = '';
+        });
+
+        const name = document.getElementById('ctName').value.trim();
+        const phone = document.getElementById('ctPhone').value.trim();
+        const email = document.getElementById('ctEmail').value.trim();
+        const subject = document.getElementById('ctSubject').value.trim();
+        const message = document.getElementById('ctMessage').value.trim();
+
+        let ok = true;
+        if (name.length < 2) { document.getElementById('errCtName').textContent = 'Enter your name'; ok = false; }
+        if (!/^[0-9+\-\s]{7,16}$/.test(phone)) { document.getElementById('errCtPhone').textContent = 'Enter a valid phone'; ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('errCtEmail').textContent = 'Enter a valid email'; ok = false; }
+        if (subject.length < 3) { document.getElementById('errCtSubject').textContent = 'Enter a subject'; ok = false; }
+        if (message.length < 10) { document.getElementById('errCtMessage').textContent = 'Message must be at least 10 characters'; ok = false; }
+        if (!ok) return;
+
+        const messages = FoodHubData.getContactMessages();
+        messages.unshift({ id: 'MSG-' + Date.now(), name, phone, email, subject, message, createdAt: new Date().toISOString() });
+        FoodHubData.saveContactMessages(messages);
+
+        form.reset();
+        document.getElementById('contactSuccessBanner').style.display = 'flex';
+        FoodHubUI.showToast('Message saved locally for demonstration', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

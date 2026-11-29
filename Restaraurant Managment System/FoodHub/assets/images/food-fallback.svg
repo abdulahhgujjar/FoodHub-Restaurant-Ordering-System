@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0E5"/>
+      <stop offset="100%" stop-color="#FFE0CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="300" cy="185" r="95" fill="#FFFFFF" stroke="#FF6B35" stroke-width="6"/>
+  <circle cx="300" cy="185" r="70" fill="#FFF8F2" stroke="#FFD1B8" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M260 205C260 182.909 277.909 165 300 165C322.091 165 340 182.909 340 205H260Z" fill="#FF6B35"/>
+  <rect x="294" y="150" width="12" height="10" rx="5" fill="#FF6B35"/>
+  <rect x="250" y="212" width="100" height="10" rx="5" fill="#1A1A1A"/>
+  <text x="300" y="328" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="22" fill="#1A1A1A">FoodHub Fresh Kitchen</text>
+  <text x="300" y="356" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="400" font-size="14" fill="#6E5D53">Dish preview unavailable — prepared fresh to order</text>
+</svg>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu – FoodHub Restaurant Ordering System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Menu</span>
+      </div>
+      <h1>Our Interactive Restaurant Menu</h1>
+      <p>Search, filter by category or vegetarian options, customize toppings, and order fresh in PKR.</p>
+    </div>
+  </section>
+
+  <main id="mainContent" class="section section-cream">
+    <div class="container">
+      <!-- Search, Veg Filter, Sort & Category Pills -->
+      <div class="menu-toolbar">
+        <div class="menu-search-row">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="menuSearchInput" placeholder="Search burgers, biryani, pizza, BBQ, pasta..." aria-label="Search food items">
+          </div>
+
+          <label class="veg-toggle">
+            <input type="checkbox" id="vegOnlyCheckbox">
+            <i class="fa-solid fa-leaf" style="color:var(--success);"></i> Vegetarian Only
+          </label>
+
+          <select id="menuSortSelect" class="select-control" aria-label="Sort menu items">
+            <option value="popular">Sort: Most Popular</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="category-pills" id="menuCategoryPills" role="tablist" aria-label="Food Categories"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+        <p id="menuResultCount" style="font-size:0.92rem;color:var(--text-muted);font-weight:500;">Loading menu...</p>
+        <span style="font-size:0.84rem;color:var(--text-muted);"><i class="fa-regular fa-hand-pointer" style="color:var(--primary);"></i> Click any card image or title to customize sizes &amp; toppings</span>
+      </div>
+
+      <div class="food-grid" id="menuGrid"></div>
+
+      <!-- Recently Viewed Strip -->
+      <section id="recentlyViewedSection" style="margin-top:64px;display:none;">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-clock-rotate-left"></i> Pick Up Where You Left Off</span>
+            <h2 class="section-title">Recently Viewed Dishes</h2>
+          </div>
+        </div>
+        <div class="food-grid" id="recentlyViewedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

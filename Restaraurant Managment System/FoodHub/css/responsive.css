@@ -1,0 +1,121 @@
+/* ==========================================================================
+   FoodHub – Responsive Breakpoints (Desktop, Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: grid;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-floating-card {
+    justify-self: start;
+    max-width: 440px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .two-col-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .food-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-modal-image {
+    min-height: 240px;
+    max-height: 280px;
+  }
+
+  .hours-banner {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .menu-search-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-input-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .tracking-stepper {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .track-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .track-dot {
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .hero-section {
+    min-height: 500px;
+    padding: 52px 0;
+  }
+
+  .auth-nav-btn .auth-label {
+    display: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .addons-list {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    max-width: none;
+  }
+
+  .back-to-top {
+    bottom: 18px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}

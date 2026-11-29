@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order – FoodHub Restaurant Ordering System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-banner no-print">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Track Order</span></div>
+      <h1>Live Order Tracking</h1>
+      <p>Enter your Order ID to view real-time kitchen, pickup, dine-in, or delivery progress.</p>
+    </div>
+  </section>
+
+  <main id="mainContent" class="section section-cream">
+    <div class="container" style="max-width:940px;">
+      <div class="panel-card no-print" style="margin-bottom:24px;">
+        <form id="trackingSearchForm" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <input type="text" id="trackingOrderInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Enter Order ID (e.g. FH-102402)" aria-label="Order ID">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Track Order</button>
+        </form>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Recent Orders:</span>
+          <div id="recentOrderQuickLinks" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <div id="trackingResultRoot"></div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

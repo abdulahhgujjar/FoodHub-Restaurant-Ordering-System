@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" width="180" height="44" fill="none">
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#FF6B35"/>
+  <path d="M11 26C11 20.4772 15.4772 16 21 16H23C28.5228 16 33 20.4772 33 26H11Z" fill="#FFF8F2"/>
+  <rect x="19.5" y="11" width="5" height="4" rx="2" fill="#FFF8F2"/>
+  <rect x="9" y="28.5" width="26" height="4" rx="2" fill="#1A1A1A"/>
+  <text x="52" y="29" font-family="Poppins, sans-serif" font-weight="700" font-size="22" fill="#1A1A1A">Food<tspan fill="#FF6B35">Hub</tspan></text>
+</svg>
