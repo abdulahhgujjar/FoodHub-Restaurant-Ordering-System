@@ -1,0 +1,39 @@
+name: FoodHub CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: "Restaraurant Managment System/FoodHub"
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check website files
+        run: |
+          test -f index.html
+          test -d css
+          test -d js
+          test -d assets
+
+      - name: JavaScript syntax check
+        run: |
+          find js -name "*.js" -print -exec node --check {} \;
+
+      - name: Check website homepage
+        run: test -s index.html
