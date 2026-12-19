@@ -7,15 +7,37 @@ async function newPage(browser) {
   return (await browser.newContext()).newPage();
 }
 
+
 async function openAdmin(browser) {
   const admin = await newPage(browser);
   await admin.goto('/admin.html');
+
   await admin.locator('#adminEmailInput').fill('admin@foodhub.com');
   await admin.locator('#adminPassInput').fill('Admin123');
-  await admin.getByRole('button', { name: 'Sign In to Dashboard' }).click();
-  await expect(admin.locator('#adminTopbarTitle')).toHaveText('Dashboard Overview');
+
+  await admin.evaluate(() => {
+    window.__adminLiveReady = false;
+    document.addEventListener('foodhub:live', () => {
+      window.__adminLiveReady = true;
+    });
+  });
+
+  await admin.getByRole('button', {
+    name: 'Sign In to Dashboard'
+  }).click();
+
+  await expect(admin.locator('#adminTopbarTitle'))
+    .toHaveText('Dashboard Overview');
+
+  await admin.waitForFunction(
+    () => window.__adminLiveReady === true,
+    null,
+    { timeout: 15000 }
+  );
+
   return admin;
 }
+
 
 async function addToCart(page, dishName) {
   await page.goto('/menu.html');
