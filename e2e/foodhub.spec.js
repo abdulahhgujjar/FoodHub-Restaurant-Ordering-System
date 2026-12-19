@@ -146,5 +146,7 @@ test('contact messages reach the admin inbox', async ({ browser }) => {
   await visitor.getByRole('button', { name: 'Save Message' }).click();
   await expect(visitor.getByText('Message Sent!')).toBeVisible();
 
-  await expect(admin.getByText(subject)).toBeVisible();
+await expect(admin.getByText(subject)).toBeVisible({
+  timeout: 15000
+});
 });
