@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodHub – Restaurant Ordering System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill"><i class="fa-solid fa-fire-flame-curved"></i> Freshly Prepared &bull; Hot &amp; Fast Delivery</span>
+          <h1 class="hero-title">Delicious Food, <span>Delivered to Your Door.</span></h1>
+          <p class="hero-desc">
+            From charcoal-seared Pakistani BBQ and aromatic Karachi biryani to handcrafted double smash burgers and wood-fired pizzas — crafted fresh to order and delivered hot in minutes.
+          </p>
+          <div class="hero-cta-row">
+            <a href="menu.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+            <a href="#bestSellersSection" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>35+</strong>
+              <span>Signature Dishes</span>
+            </div>
+            <div class="hero-metric">
+              <strong>30 min</strong>
+              <span>Avg. Delivery Time</span>
+            </div>
+            <div class="hero-metric">
+              <strong>4.9 <i class="fa-solid fa-star" style="color:var(--accent-gold);font-size:1rem;"></i></strong>
+              <span>Customer Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-floating-card" aria-label="Featured Promo Offer">
+          <span class="badge badge-primary"><i class="fa-solid fa-bolt"></i> Limited Offer</span>
+          <h2 style="font-size:1.3rem;margin:10px 0 4px;">Get 10% Off Your Order</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted-on-dark);">Apply this promo code in your cart or at checkout for instant savings.</p>
+          <div class="promo-code-box">
+            <strong style="letter-spacing:0.08em;font-size:1.1rem;color:#FFFFFF;">FOOD10</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="heroApplyFood10Btn">Apply Code</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;color:var(--text-muted-on-dark);">
+            <span>Min order: Rs. 500</span>
+            <a href="offers.html" style="color:var(--primary);font-weight:600;">View All Offers &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Popular Food Categories (White Section) -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> Browse By Craving</span>
+            <h2 class="section-title">Popular Food Categories</h2>
+            <p class="section-subtitle">Explore ten curated kitchens under one roof, from smoky Pakistani classics to crispy fast food.</p>
+          </div>
+          <a href="menu.html" class="btn btn-outline">View Full Menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="categories-grid" id="homeCategoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Best-Selling Food Items (Cream Section) -->
+    <section class="section section-cream" id="bestSellersSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-award"></i> Guest Favourites</span>
+            <h2 class="section-title">Best-Selling Food Items</h2>
+            <p class="section-subtitle">Click any dish to customize size, extra toppings, and cooking instructions.</p>
+          </div>
+          <a href="menu.html" class="btn btn-primary">Explore All 36 Dishes</a>
+        </div>
+        <div class="food-grid" id="homeBestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Special Discount Offers (Dark Contrasting Section) -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-percent"></i> Save More Today</span>
+            <h2 class="section-title">Special Discount Offers</h2>
+            <p class="section-subtitle">Unlock exclusive family meal combos, weekend deals, and student promo codes.</p>
+          </div>
+          <a href="offers.html" class="btn btn-outline-light">See All Offers <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card">
+            <span class="offer-tag">10% OFF ALL ORDERS</span>
+            <div>
+              <h3 style="font-size:1.25rem;margin-bottom:6px;">FoodHub Welcome Treat</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted-on-dark);">Enjoy 10% instant discount on any order above Rs. 500 across all menu categories.</p>
+            </div>
+            <div class="offer-coupon-row">
+              <strong>FOOD10</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-apply-coupon="FOOD10">Activate</button>
+            </div>
+            <div class="offer-countdown" data-countdown-hours="18">Ends in 18h 00m 00s</div>
+          </article>
+
+          <article class="offer-card">
+            <span class="offer-tag">20% STUDENT DEAL</span>
+            <div>
+              <h3 style="font-size:1.25rem;margin-bottom:6px;">Campus Cravings Discount</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted-on-dark);">20% off burgers, wraps, pizzas, and beverages on orders of Rs. 800 or more.</p>
+            </div>
+            <div class="offer-coupon-row">
+              <strong>STUDENT20</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-apply-coupon="STUDENT20">Activate</button>
+            </div>
+            <div class="offer-countdown" data-countdown-hours="36">Ends in 36h 00m 00s</div>
+          </article>
+
+          <article class="offer-card">
+            <span class="offer-tag">RS. 500 FLAT OFF</span>
+            <div>
+              <h3 style="font-size:1.25rem;margin-bottom:6px;">Family Mega Feast Saver</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted-on-dark);">Save Rs. 500 flat on family platters and group orders above Rs. 2,500 plus free delivery.</p>
+            </div>
+            <div class="offer-coupon-row">
+              <strong>FAMILY500</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-apply-coupon="FAMILY500">Activate</button>
+            </div>
+            <div class="offer-countdown" data-countdown-hours="48">Ends in 48h 00m 00s</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (White Section) -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow"><i class="fa-solid fa-route"></i> Simple &amp; Seamless</span>
+          <h2 class="section-title">How FoodHub Works</h2>
+          <p class="section-subtitle">Fresh restaurant meals in four effortless steps — whether you choose delivery, takeaway, or dine-in.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3 style="margin-bottom:8px;">Browse &amp; Customize</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);">Search 35+ dishes, pick your size, add extra toppings, and add cooking notes.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3 style="margin-bottom:8px;">Apply Promo &amp; Checkout</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);">Use codes like FOOD10 and choose Home Delivery, Takeaway, or Dine-in.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <h3 style="margin-bottom:8px;">Cooked Fresh Live</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);">Our chefs fire up your order immediately with strict hygiene and temperature checks.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">04</span>
+            <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+            <h3 style="margin-bottom:8px;">Track Until Served</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);">Follow real-time progress with your unique Order ID from kitchen to doorstep.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews & Testimonials (Cream Section) -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow"><i class="fa-solid fa-comments"></i> Loved By Thousands</span>
+          <h2 class="section-title">Customer Reviews &amp; Testimonials</h2>
+          <p class="section-subtitle">Real feedback from diners who order with FoodHub every week.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p style="font-size:0.92rem;color:var(--text-muted);">"The Double Smash Burger arrived sizzling hot with crispy edges and melted cheddar. Tracking every stage from kitchen to doorstep is super reassuring."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AK</div>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">Amina Khalid</strong>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Karachi &bull; Verified Order</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p style="font-size:0.92rem;color:var(--text-muted);">"Ordered the Family Mega Feast Box for Friday dinner and saved extra with FOOD10. Everything from the BBQ skewers to the garlic naan was spot on."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">OM</div>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">Omar Mahmood</strong>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Lahore &bull; Family Feast</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+            <p style="font-size:0.92rem;color:var(--text-muted);">"Love the dine-in pre-order option! We picked Table T-07 on checkout and our Makhni Handi and Mango Lassi came out fresh right as we sat down."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">HN</div>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">Hira Nawaz</strong>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Islamabad &bull; Dine-in Guest</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opening Hours Banner -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="hours-banner">
+          <div>
+            <span class="badge badge-primary" style="margin-bottom:12px;"><i class="fa-regular fa-clock"></i> Open 7 Days A Week</span>
+            <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px;">Restaurant Opening Hours</h2>
+            <p style="color:var(--text-muted-on-dark);margin-bottom:20px;" id="homeHoursAddress">Plot 42-C, Block 6, PECHS Shahrah-e-Faisal, Karachi</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="menu.html" class="btn btn-primary">Order Online</a>
+              <a href="contact.html" class="btn btn-outline-light">Visit &amp; Contact</a>
+            </div>
+          </div>
+          <div class="hours-list" id="homeHoursList">
+            <div class="hours-row"><span>Monday – Thursday</span><strong>11:00 AM – 11:30 PM</strong></div>
+            <div class="hours-row"><span>Friday</span><strong>01:30 PM – 12:30 AM</strong></div>
+            <div class="hours-row"><span>Saturday – Sunday</span><strong>11:00 AM – 01:00 AM</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+  <script>
+    FoodHubData.onReady(() => {
+      const catGrid = document.getElementById('homeCategoriesGrid');
+      const bestGrid = document.getElementById('homeBestSellersGrid');
+
+      function renderHomeSections() {
+        const categories = FoodHubData.getCategories();
+        const menu = FoodHubData.getMenu();
+        const settings = FoodHubData.getSettings();
+
+        if (catGrid) {
+          catGrid.innerHTML = categories
+            .map((cat) => {
+              const count = menu.filter((m) => m.category === cat.name).length;
+              return `
+                <a href="menu.html?category=${encodeURIComponent(cat.name)}" class="category-card">
+                  <div class="category-icon"><i class="fa-solid ${FoodHubUI.escapeHTML(cat.icon || 'fa-utensils')}"></i></div>
+                  <h3>${FoodHubUI.escapeHTML(cat.name)}</h3>
+                  <span>${count} item${count === 1 ? '' : 's'}</span>
+                </a>`;
+            })
+            .join('');
+        }
+
+        if (bestGrid) {
+          const best = menu.filter((m) => m.isBestSeller).slice(0, 8);
+          FoodHubMenu.renderFoodGrid(bestGrid, best.length ? best : menu.slice(0, 8));
+        }
+
+        const addrEl = document.getElementById('homeHoursAddress');
+        const hoursEl = document.getElementById('homeHoursList');
+        if (addrEl) addrEl.textContent = settings.address;
+        if (hoursEl && settings.openingHours) {
+          hoursEl.innerHTML = `
+            <div class="hours-row"><span>Monday – Thursday</span><strong>${FoodHubUI.escapeHTML(settings.openingHours.weekdays)}</strong></div>
+            <div class="hours-row"><span>Friday</span><strong>${FoodHubUI.escapeHTML(settings.openingHours.friday)}</strong></div>
+            <div class="hours-row"><span>Saturday – Sunday</span><strong>${FoodHubUI.escapeHTML(settings.openingHours.weekend)}</strong></div>
+          `;
+        }
+      }
+
+      if (bestGrid) FoodHubMenu.renderSkeletonCards(bestGrid, 4);
+      setTimeout(renderHomeSections, 200);
+      window.onFoodHubMenuUpdated = renderHomeSections;
+
+      // Coupon activation buttons
+      const heroBtn = document.getElementById('heroApplyFood10Btn');
+      if (heroBtn) {
+        heroBtn.addEventListener('click', () => {
+          FoodHubData.setAppliedCoupon('FOOD10');
+          FoodHubUI.showToast('FOOD10 (10% discount) saved for your cart!', 'success');
+        });
+      }
+      document.querySelectorAll('[data-apply-coupon]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.applyCoupon;
+          FoodHubData.setAppliedCoupon(code);
+          FoodHubUI.showToast(`Coupon ${code} activated for checkout!`, 'success');
+        });
+      });
+
+      // Live countdowns
+      document.querySelectorAll('[data-countdown-hours]').forEach((el) => {
+        let secs = Number(el.dataset.countdownHours) * 3600;
+        const tick = () => {
+          secs = Math.max(0, secs - 1);
+          const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+          const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+          const s = String(secs % 60).padStart(2, '0');
+          el.textContent = `Ends in ${h}h ${m}m ${s}s`;
+        };
+        tick();
+        setInterval(tick, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Static code analysis (ESLint)
+        run: npm run lint
+      - name: Unit and integration tests with coverage
+        run: npm run test:coverage
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Static code analysis (ESLint)
+        run: npm run lint
+      - name: Web server tests with coverage
+        run: npm run test:coverage
+
+  # Starts all the containers and tests the whole system in a real browser
+  system-test:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start the containers
+        run: docker compose up --build --detach --wait
+      - run: npm ci
+      - name: System tests (Playwright)
+        run: npm run test:e2e
+        env:
+          E2E_URL: http://localhost:8080
+          E2E_BROWSER: chrome
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs
+
+  # Delivery: only tested code from main is published as Docker images
+  publish-images:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: system-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build and push the images
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for part in backend frontend; do
+            docker build \
+              --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+              -t "$IMAGE-$part:latest" -t "$IMAGE-$part:$GITHUB_SHA" "./$part"
+            docker push --all-tags "$IMAGE-$part"
+          done

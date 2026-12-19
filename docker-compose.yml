@@ -1,0 +1,52 @@
+# Runs FoodHub as three separate containers:
+#   browser -> web (Node.js web server + the FoodHub pages) -> api (Node.js) -> mongo
+# Only the web container is reachable from outside. Other computers on the
+# same network can open http://<this-computer's-IP>:8080
+# (Port already in use? Run with another one, e.g. WEB_PORT=8081 docker compose up)
+services:
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      MONGO_URL: mongodb://mongo:27017/foodhub
+      # For a real deployment put JWT_SECRET=<long random text> in a .env file
+      JWT_SECRET: ${JWT_SECRET:-demo-only-secret-change-me}
+      SEED_DEMO: "true"          # demo accounts, menu and orders; "false" for a real restaurant
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - foodhub-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  foodhub-data:
